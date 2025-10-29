@@ -7,15 +7,15 @@ public class Semaforo {
         if (color == null || color.trim().isEmpty()) {
             return "Color no";
         }
-        if (color.equals("Rojo")) {
+        if (color.equalsIgnoreCase("Rojo")) {
             return "Para";
         }
 
-        else if (color.equals("Amarillo")) {
+        else if (color.equalsIgnoreCase("Amarillo")) {
             return "Atento";
         }
 
-        else if (color.equals("Verde")) {
+        else if (color.equalsIgnoreCase("Verde")) {
             return "Pasa";
 
         } else {
@@ -25,15 +25,15 @@ public class Semaforo {
     }
 
     public static String accionSemaforoSwitch(String color) {
-        if (color == null || color.trim().isEmpty()) {
-            return "Color no";
-        }
+
         switch (color.toLowerCase()) {
-            case "Rojo":
+            case null:
+                return "Color no";
+            case "rojo":
                 return "Para";
-            case "Amarillo":
-                return "Atemto";
-            case "Verde":
+            case "amarillo":
+                return "Atento";
+            case "verde":
                 return "Pasa";
             default:
                 return "color invalido";

@@ -7,34 +7,19 @@ public class DiaDeLaSemana {
         System.out.print("Introduce un número del 1 al 7: ");
         int numeroDia = scanner.nextInt();
 
-        String nombreDia;
-
-        switch (numeroDia) {
-            case 1:
-                nombreDia = "Lunes";
-                break;
-            case 2:
-                nombreDia = "Martes";
-                break;
-            case 3:
-                nombreDia = "Miércoles";
-                break;
-            case 4:
-                nombreDia = "Jueves";
-                break;
-            case 5:
-                nombreDia = "Viernes";
-                break;
-            case 6:
-                nombreDia = "Sábado";
-                break;
-            case 7:
-                nombreDia = "Domingo";
-                break;
-            default:
-                nombreDia = "Número inválido";
-        }
+        String nombreDia = switch (numeroDia) {
+            case 1 -> "Lunes";
+            case 2 -> "Martes";
+            case 3 -> "Miércoles";
+            case 4 -> "Jueves";
+            case 5 -> "Viernes";
+            case 6 -> "Sábado";
+            case 7 -> "Domingo";
+            default -> "Número inválido";
+        };
 
         System.out.println("Día correspondiente: " + nombreDia);
+
+        scanner.close();
     }
 }
